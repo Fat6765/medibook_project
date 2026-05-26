@@ -1,3 +1,7 @@
+asgiref==3.11.1
 Django==6.0.5
 gunicorn==23.0.0
-Pillow==11.2.1
+mysqlclient==2.2.8
+packaging==26.2
+pillow==11.2.1
+sqlparse==0.5.5
