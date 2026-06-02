@@ -36,7 +36,7 @@
                 <p class="doctor-meta mb-4">{{ medecin.adresse_cabinet }}</p>
                 <div class="d-flex gap-2">
                     <a class="btn btn-sm btn-primary" href="{% url 'medecin_detail' medecin.id %}">Voir le profil</a>
-                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'planning_medecin' medecin.id %}">Disponibilites</a>
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'planning_medecin' medecin.id %}">Disponibilites</a>
                 </div>
             </div>
         </div>

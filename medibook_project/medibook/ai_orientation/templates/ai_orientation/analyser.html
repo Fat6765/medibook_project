@@ -22,6 +22,16 @@
                     <div><strong>Specialite recommandee :</strong> {{ resultat.specialite_recommandee.name }}</div>
                     <div><strong>Confiance :</strong> {{ resultat.score_confiance }}%</div>
                 </div>
+                {% if resultat.medecins_recommandes %}
+                <div class="info-card mt-3">
+                    <strong>Medecins correspondants :</strong>
+                    <ul class="mb-0 mt-2">
+                        {% for medecin in resultat.medecins_recommandes %}
+                        <li>Dr. {{ medecin.nom }} {{ medecin.prenom }} - {{ medecin.adresse_cabinet }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
                 {% endif %}
             </div>
         </div>

@@ -3,23 +3,61 @@
 {% block title %}Profil patient{% endblock %}
 
 {% block content %}
-<div class="card shadow-sm">
-    <div class="card-body">
-        <h1 class="text-primary">{{ patient.nom }} {{ patient.prenom }}</h1>
-        <p><strong>Email :</strong> {{ patient.email }}</p>
-        <p><strong>Telephone :</strong> {{ patient.telephone }}</p>
-        <p><strong>Date de naissance :</strong> {{ patient.date_de_naissance }}</p>
-
-        <h2 class="h4 mt-4">Historique des rendez-vous</h2>
-        <ul class="list-group">
-            {% for rdv in historique %}
-            <li class="list-group-item">
-                {{ rdv.date }} a {{ rdv.heure }} avec Dr. {{ rdv.medecin.nom }} {{ rdv.medecin.prenom }} - {{ rdv.get_statut_display }}
-            </li>
-            {% empty %}
-            <li class="list-group-item text-muted">Aucun rendez-vous pour ce patient.</li>
-            {% endfor %}
-        </ul>
+<section class="card hero-panel">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <span class="eyebrow">Fiche patient</span>
+            <h1 class="section-title">{{ patient.nom }} {{ patient.prenom }}</h1>
+            <p class="section-subtitle mb-0">Les informations de contact et l'historique sont regroupes dans une vue simple a parcourir.</p>
+        </div>
+        <div class="col-lg-5">
+            <div class="info-card">
+                <p class="mb-2"><strong>Email :</strong> {{ patient.email }}</p>
+                <p class="mb-2"><strong>Telephone :</strong> {{ patient.telephone }}</p>
+                <p class="mb-0"><strong>Date de naissance :</strong> {{ patient.date_de_naissance }}</p>
+            </div>
+        </div>
     </div>
-</div>
+    <div class="stat-grid mt-4">
+        <div class="stat-card">
+            <div class="stat-label">Rendez-vous</div>
+            <div class="stat-value">{{ total_rdv }}</div>
+            <div class="doctor-meta">historique complet du patient</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Actifs</div>
+            <div class="stat-value">{{ rdv_actifs }}</div>
+            <div class="doctor-meta">consultations non annulees</div>
+        </div>
+    </div>
+</section>
+
+<section class="card table-shell mt-4">
+    <div class="card-body">
+        <h2 class="h4 mb-3">Historique des rendez-vous</h2>
+        <div class="list-group list-shell">
+            {% for rdv in historique %}
+            <div class="list-group-item">
+                <div class="d-flex justify-content-between gap-3">
+                    <div>
+                        <div class="fw-semibold">{{ rdv.date }} a {{ rdv.heure }}</div>
+                        <div class="doctor-meta">Dr. {{ rdv.medecin.nom }} {{ rdv.medecin.prenom }}</div>
+                    </div>
+                    {% if rdv.statut == "en_attente" %}
+                    <span class="status-pill status-pending">{{ rdv.get_statut_display }}</span>
+                    {% elif rdv.statut == "confirme" %}
+                    <span class="status-pill status-confirmed">{{ rdv.get_statut_display }}</span>
+                    {% elif rdv.statut == "annule" %}
+                    <span class="status-pill status-cancelled">{{ rdv.get_statut_display }}</span>
+                    {% else %}
+                    <span class="status-pill status-done">{{ rdv.get_statut_display }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="alert medibook-alert mb-0">Aucun rendez-vous pour ce patient.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 {% endblock %}

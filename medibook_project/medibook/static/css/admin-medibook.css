@@ -103,6 +103,24 @@ body {
     font-size: 1rem;
 }
 
+.mb-admin-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.mb-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(20, 136, 141, 0.12);
+    color: var(--mb-admin-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
 .mb-admin-hero-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(120px, 1fr));
@@ -130,6 +148,11 @@ body {
     margin-top: 0.35rem;
     color: var(--mb-admin-deep);
     font-size: 2rem;
+}
+
+.mb-admin-stat:last-child strong {
+    font-size: 1.25rem;
+    line-height: 1.15;
 }
 
 .mb-admin-grid {

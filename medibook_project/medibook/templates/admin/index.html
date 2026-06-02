@@ -6,6 +6,11 @@
         <span class="mb-admin-eyebrow">Pilotage de la plateforme</span>
         <h2>Un espace d'administration plus clair pour gerer les medecins, les patients et les rendez-vous.</h2>
         <p>Retrouvez vos modules principaux dans une vue plus lisible, avec une presentation proche de l'univers MediBook.</p>
+        <div class="mb-admin-badges">
+            {% for app in app_list %}
+            <span class="mb-admin-badge">{{ app.name }}</span>
+            {% endfor %}
+        </div>
     </div>
     <div class="mb-admin-hero-stats">
         <div class="mb-admin-stat">
@@ -15,6 +20,10 @@
         <div class="mb-admin-stat">
             <span>Compte</span>
             <strong>{{ user.get_username }}</strong>
+        </div>
+        <div class="mb-admin-stat">
+            <span>Apps actives</span>
+            <strong>{{ app_list|length }}</strong>
         </div>
     </div>
 </section>

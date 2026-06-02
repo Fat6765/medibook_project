@@ -1,14 +1,91 @@
-{% extends 'base.html' %} {% block title %}Accueil - MediBook{% endblock %} 
+{% extends "base.html" %}
 
-{% block content %} 
-<div class="container"> 
-    <div class="p-5 mb-4 bg-light rounded-3 mt-3"> 
-        <div class="container-fluid py-5"> 
-            <h1 class="display-5 fw-bold">Bienvenue sur MediBook</h1> <p class="col-md-8 fs-4 lead">Votre plateforme intelligente de gestion administrative et d'orientation médicale. Consultez les disponibilités de nos praticiens et organisez vos rendez-vous en quelques clics.</p> 
-            <hr class="my-4"> 
-            <p>Besoin d'aide ? Notre module basé sur l'Intelligence Artificielle analyse vos symptômes pour vous indiquer instantanément la spécialité médicale adaptée à vos besoins.</p> 
-            <a class="btn btn-primary btn-lg" href="{% url 'reserver_rendezvous' %}" role="button">Prendre un rendez-vous</a> 
+{% block title %}Accueil - MediBook{% endblock %}
+
+{% block content %}
+<section class="card hero-panel position-relative">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="eyebrow">Plateforme de soins</span>
+            <h1 class="section-title">Une expérience médicale plus fluide, plus claire et plus rassurante.</h1>
+            <p class="section-subtitle mb-4">MediBook centralise les médecins, les rendez-vous, les notifications et l'orientation IA dans une interface pensée pour aller vite sans perdre en lisibilité.</p>
+            <div class="section-actions">
+                <a class="btn btn-primary btn-lg" href="{% url 'reserver_rendezvous' %}">Prendre un rendez-vous</a>
+                <a class="btn btn-outline-primary btn-lg" href="{% url 'analyser_symptomes' %}">Tester l'orientation IA</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Annuaire</div>
+                    <div class="stat-value">24/7</div>
+                    <div class="doctor-meta">Acces continu aux praticiens et aux disponibilites.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">IA</div>
+                    <div class="stat-value">Rapide</div>
+                    <div class="doctor-meta">Premiere orientation en langage naturel.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Suivi</div>
+                    <div class="stat-value">Simple</div>
+                    <div class="doctor-meta">Rendez-vous, notifications et historique reunis au meme endroit.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Qualite</div>
+                    <div class="stat-value">Pro</div>
+                    <div class="doctor-meta">Une interface plus premium et plus rassurante.</div>
+                </div>
+            </div>
         </div>
     </div>
-</div>
-{% endblock %} 
+</section>
+
+<section class="metric-band mt-4">
+    <div class="metric-tile">
+        <div class="metric-kicker">Navigation</div>
+        <div class="metric-value">Simple</div>
+        <div class="metric-note">Acces direct aux medecins, rendez-vous et analyses IA.</div>
+    </div>
+    <div class="metric-tile">
+        <div class="metric-kicker">Experience</div>
+        <div class="metric-value">Claire</div>
+        <div class="metric-note">Une interface medicale plus apaisante et plus premium.</div>
+    </div>
+    <div class="metric-tile">
+        <div class="metric-kicker">Vitesse</div>
+        <div class="metric-value">Rapide</div>
+        <div class="metric-note">Reservations et orientation en quelques clics.</div>
+    </div>
+</section>
+
+<section class="row g-4 mt-1">
+    <div class="col-lg-4">
+        <div class="card doctor-card h-100">
+            <div class="card-body">
+                <span class="eyebrow mb-3">Orientation</span>
+                <h3 class="h4 mb-3">Trouver la bonne specialite plus vite.</h3>
+                <p class="doctor-meta mb-0">Le module IA propose une orientation de premiere intention a partir de symptomes simples, avec des medecins correspondants.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card doctor-card h-100">
+            <div class="card-body">
+                <span class="eyebrow mb-3">Rendez-vous</span>
+                <h3 class="h4 mb-3">Suivre chaque consultation sans friction.</h3>
+                <p class="doctor-meta mb-0">Les statuts, les disponibilites et les notifications restent accessibles dans une structure visuelle plus nette.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card doctor-card h-100">
+            <div class="card-body">
+                <span class="eyebrow mb-3">Annuaire</span>
+                <h3 class="h4 mb-3">Un reseau medical pres de vos besoins.</h3>
+                <p class="doctor-meta mb-0">Les fiches praticiens et les specialites sont mises en avant pour accelerer la decision et la prise de contact.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

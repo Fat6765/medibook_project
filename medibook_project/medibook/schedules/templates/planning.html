@@ -3,11 +3,23 @@
 {% block title %}Disponibilites - MediBook{% endblock %}
 
 {% block content %}
-<div class="card shadow-sm">
+<section class="card hero-panel">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+            <span class="eyebrow">{{ medecin.specialite.name }}</span>
+            <h1 class="section-title">Disponibilites de Dr. {{ medecin.nom }} {{ medecin.prenom }}</h1>
+            <p class="section-subtitle mb-0">Les creneaux libres sont presents de facon claire pour accelerer la prise de rendez-vous.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-primary" href="{% url 'reserver_rendezvous' %}">Reserver un creneau</a>
+        </div>
+    </div>
+</section>
+
+<section class="card table-shell mt-4">
     <div class="card-body">
-        <h1 class="text-primary mb-3">Disponibilites de Dr. {{ medecin.nom }} {{ medecin.prenom }}</h1>
         <div class="table-responsive">
-            <table class="table">
+            <table class="table align-middle">
                 <thead>
                     <tr>
                         <th>Date</th>
@@ -31,5 +43,5 @@
             </table>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}

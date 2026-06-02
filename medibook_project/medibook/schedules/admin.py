@@ -1,10 +1,12 @@
 from django.contrib import admin
-from .models import Disponibilite
+from .models import Disponibilite, Creneau
 
 @admin.register(Disponibilite)
 class DisponibiliteAdmin(admin.ModelAdmin):
-    list_display = ('medecin', 'date', 'heure_debut', 'heure_fin', 'est_reserve')
+    list_display = ('id', 'medecin', 'date', 'heure_debut', 'heure_fin', 'est_reserve')
     list_filter = ('date', 'est_reserve', 'medecin')
-    search_fields = ('medecin__nom', 'medecin__prenom')
 
-# Register your models here.
+@admin.register(Creneau)
+class CreneauAdmin(admin.ModelAdmin):
+    list_display = ('id', 'disponibilite', 'date', 'heure_debut', 'heure_fin', 'is_reserve')
+    list_filter = ('date', 'is_reserve')

@@ -14,10 +14,44 @@
             <a class="btn btn-primary" href="{% url 'reserver_rendezvous' %}">Nouveau rendez-vous</a>
         </div>
     </div>
+    <div class="stat-grid mt-4">
+        <div class="stat-card">
+            <div class="stat-label">Total</div>
+            <div class="stat-value">{{ total_rdv }}</div>
+            <div class="doctor-meta">rendez-vous au dossier</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">En attente</div>
+            <div class="stat-value">{{ rdv_en_attente }}</div>
+            <div class="doctor-meta">demandes en cours de traitement</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Confirmes</div>
+            <div class="stat-value">{{ rdv_confirmes }}</div>
+            <div class="doctor-meta">consultations deja valides</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Prochain</div>
+            <div class="stat-value">{% if prochain_rdv %}Oui{% else %}--{% endif %}</div>
+            <div class="doctor-meta">{% if prochain_rdv %}{{ prochain_rdv.date }}{% else %}aucun creneau actif{% endif %}</div>
+        </div>
+    </div>
 </section>
 
 <div class="card table-shell">
     <div class="card-body">
+        {% if prochain_rdv %}
+        <div class="info-card mb-4">
+            <div class="d-flex flex-wrap justify-content-between gap-3 align-items-center">
+                <div>
+                    <div class="mb-1"><strong>Prochain rendez-vous</strong></div>
+                    <div class="doctor-meta">Dr. {{ prochain_rdv.medecin.nom }} {{ prochain_rdv.medecin.prenom }} - {{ prochain_rdv.specialite.name }}</div>
+                    <div class="doctor-meta">{{ prochain_rdv.date }} a {{ prochain_rdv.heure }}</div>
+                </div>
+                <span class="status-pill status-confirmed">{{ prochain_rdv.get_statut_display }}</span>
+            </div>
+        </div>
+        {% endif %}
         <div class="table-responsive">
             <table class="table align-middle">
                 <thead>

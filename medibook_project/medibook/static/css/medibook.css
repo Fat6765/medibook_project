@@ -8,6 +8,7 @@
     --mb-primary: #138a8f;
     --mb-primary-dark: #0f6d72;
     --mb-accent: #f0a34b;
+    --mb-warm: #dd8f39;
     --mb-danger: #d95d5d;
     --mb-shadow: 0 22px 50px rgba(15, 34, 48, 0.12);
     --mb-radius: 24px;
@@ -22,6 +23,17 @@ body.medibook-body {
         linear-gradient(180deg, #eef8f7 0%, #f7fbfc 48%, #fdfefe 100%);
     font-family: "Avenir Next", "Segoe UI", sans-serif;
     position: relative;
+}
+
+body.medibook-body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.34), transparent 24%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.5), transparent 25rem);
+    z-index: 0;
 }
 
 h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
@@ -61,6 +73,11 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
     position: sticky;
     top: 0;
     z-index: 30;
+}
+
+.medibook-navbar .container-xl {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
 }
 
 .brand-lockup {
@@ -103,11 +120,22 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
 .nav-link {
     color: rgba(255, 255, 255, 0.78) !important;
     font-size: 0.95rem;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-link:hover,
 .nav-link:focus {
     color: #fff !important;
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.nav-link.active,
+.nav-item .nav-link[aria-current="page"] {
+    color: #fff !important;
+    background: rgba(19, 138, 143, 0.22);
 }
 
 .medibook-cta,
@@ -158,6 +186,7 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
 .hero-panel {
     padding: 2rem;
     overflow: hidden;
+    position: relative;
 }
 
 .hero-panel::before {
@@ -168,6 +197,15 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
     height: 16rem;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(19, 138, 143, 0.22), transparent 65%);
+}
+
+.hero-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 45%);
 }
 
 .eyebrow {
@@ -193,6 +231,17 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
     max-width: 42rem;
     color: var(--mb-slate);
     font-size: 1.04rem;
+}
+
+.section-shell {
+    margin-bottom: 1.25rem;
+}
+
+.section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
 }
 
 .stat-grid {
@@ -238,6 +287,12 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
     border-radius: var(--mb-radius);
 }
 
+.doctor-card,
+.table-shell,
+.list-shell {
+    overflow: hidden;
+}
+
 .doctor-card .card-title a {
     color: var(--mb-deep);
 }
@@ -249,6 +304,21 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
 .doctor-meta {
     color: var(--mb-slate);
     font-size: 0.95rem;
+}
+
+.info-card {
+    padding: 1.2rem;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(19, 138, 143, 0.08), rgba(255, 255, 255, 0.9));
+    border: 1px solid rgba(19, 138, 143, 0.14);
+}
+
+.info-card strong {
+    color: var(--mb-deep);
+}
+
+.info-card ul {
+    padding-left: 1.1rem;
 }
 
 .availability-pill,
@@ -338,10 +408,39 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
     border-bottom-color: rgba(18, 48, 65, 0.08);
 }
 
+.table-shell .card-body {
+    padding: 0;
+}
+
+.table-shell .table {
+    margin-bottom: 0;
+}
+
+.table-shell thead th {
+    background: rgba(19, 138, 143, 0.06);
+}
+
+.table-shell tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table-shell tbody tr:hover {
+    background: rgba(19, 138, 143, 0.03);
+}
+
 .list-group-item {
     border-color: rgba(18, 48, 65, 0.08);
     background: transparent;
     padding: 1rem 1.15rem;
+}
+
+.list-group-item-action {
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.list-group-item-action:hover {
+    transform: translateY(-1px);
+    background: rgba(19, 138, 143, 0.05);
 }
 
 .form-control,
@@ -358,13 +457,6 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
     box-shadow: 0 0 0 0.2rem rgba(19, 138, 143, 0.13);
 }
 
-.info-card {
-    padding: 1.2rem;
-    border-radius: 22px;
-    background: linear-gradient(180deg, rgba(19, 138, 143, 0.08), rgba(255, 255, 255, 0.9));
-    border: 1px solid rgba(19, 138, 143, 0.14);
-}
-
 .timeline-item + .timeline-item {
     margin-top: 1rem;
 }
@@ -376,6 +468,8 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
 
 .medibook-footer {
     padding: 0 0 2.25rem;
+    position: relative;
+    z-index: 1;
 }
 
 .footer-shell {
@@ -395,13 +489,44 @@ h1, h2, h3, h4, h5, .navbar-brand, .brand-name {
     color: var(--mb-slate);
 }
 
+.page-intro {
+    margin-bottom: 1.25rem;
+}
+
+.page-intro .section-title {
+    max-width: 22ch;
+}
+
+.page-intro .section-subtitle {
+    margin-bottom: 0;
+}
+
 @media (max-width: 991.98px) {
     .brand-tag {
         display: none;
     }
 
+    .nav-link {
+        margin-bottom: 0.35rem;
+    }
+
     .footer-shell {
         flex-direction: column;
         align-items: flex-start;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-panel,
+    .card-body {
+        padding: 1.25rem;
+    }
+
+    .section-title {
+        font-size: clamp(1.7rem, 6vw, 2.5rem);
+    }
+
+    .metric-value {
+        font-size: 2.15rem;
     }
 }

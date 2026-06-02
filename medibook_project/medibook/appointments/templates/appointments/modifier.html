@@ -3,9 +3,25 @@
 {% block title %}Modifier un rendez-vous{% endblock %}
 
 {% block content %}
-<div class="card shadow-sm">
+<section class="card hero-panel">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <span class="eyebrow">Gestion du rendez-vous</span>
+            <h1 class="section-title">Modifier le rendez-vous</h1>
+            <p class="section-subtitle mb-0">Ajustez la date, l'heure, le medecin ou le motif sans perdre le contexte du dossier.</p>
+        </div>
+        <div class="col-lg-4">
+            <div class="info-card">
+                <p class="mb-2"><strong>Patient :</strong> {{ rendez_vous.patient.nom }} {{ rendez_vous.patient.prenom }}</p>
+                <p class="mb-2"><strong>Medecin :</strong> Dr. {{ rendez_vous.medecin.nom }} {{ rendez_vous.medecin.prenom }}</p>
+                <p class="mb-0"><strong>Actuel :</strong> {{ rendez_vous.date }} a {{ rendez_vous.heure }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="card table-shell mt-4">
     <div class="card-body">
-        <h1 class="text-primary mb-3">Modifier le rendez-vous</h1>
         <form method="post" class="row g-3">
             {% csrf_token %}
             {% for field in form %}
@@ -17,7 +33,7 @@
                 {% endif %}
             </div>
             {% endfor %}
-            <div class="col-12">
+            <div class="col-12 section-actions mt-2">
                 <button class="btn btn-primary" type="submit">Enregistrer</button>
                 <a class="btn btn-outline-secondary" href="{% url 'liste_rendezvous' %}">Retour</a>
             </div>

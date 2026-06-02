@@ -11,7 +11,7 @@
 <body class="medibook-body">
     <div class="page-glow page-glow-one"></div>
     <div class="page-glow page-glow-two"></div>
-    <nav class="navbar navbar-expand-lg medibook-navbar">
+    <nav class="navbar navbar-expand-lg navbar-dark medibook-navbar">
         <div class="container-xl">
             <a class="navbar-brand brand-lockup" href="{% url 'home' %}">
                 <span class="brand-mark">M</span>
@@ -25,22 +25,22 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarColor01">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Accueil</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'medecin_list' %}">Medecins</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'reserver_rendezvous' %}">Prendre RDV</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'liste_rendezvous' %}">Mes RDV</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'patient_list' %}">Patients</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'liste_notifications' %}">Notifications</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'global_dashboard' %}">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'analyser_symptomes' %}">Orientation IA</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'historique_ia' %}">Historique IA</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'medecin_list' %}active{% endif %}" href="{% url 'medecin_list' %}">Medecins</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'reserver_rendezvous' %}active{% endif %}" href="{% url 'reserver_rendezvous' %}">Prendre RDV</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'liste_rendezvous' %}active{% endif %}" href="{% url 'liste_rendezvous' %}">Mes RDV</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'patient_list' %}active{% endif %}" href="{% url 'patient_list' %}">Patients</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'liste_notifications' %}active{% endif %}" href="{% url 'liste_notifications' %}">Notifications</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'global_dashboard' %}active{% endif %}" href="{% url 'global_dashboard' %}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'analyser_symptomes' %}active{% endif %}" href="{% url 'analyser_symptomes' %}">Orientation IA</a></li>
+                    <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'historique_ia' %}active{% endif %}" href="{% url 'historique_ia' %}">Historique IA</a></li>
                 </ul>
                 <a class="btn medibook-cta d-none d-lg-inline-flex" href="{% url 'reserver_rendezvous' %}">Consultation rapide</a>
             </div>
         </div>
     </nav>
 
-    <main class="container-xl py-4 py-lg-5 position-relative">
+    <main class="container-xl py-4 py-lg-5 position-relative page-shell">
         {% if messages %}
         {% for message in messages %}
         <div class="alert medibook-alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>

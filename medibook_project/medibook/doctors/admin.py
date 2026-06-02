@@ -3,7 +3,7 @@ from django.contrib import admin
 from .models import Specialite, Medecin
 
 @admin.register(Specialite)
-class SpecialiteAdmin(admin.register(Specialite) if False else admin.ModelAdmin):
+class SpecialiteAdmin(admin.ModelAdmin):
     list_display = ('name',)
     search_fields = ('name',)
 

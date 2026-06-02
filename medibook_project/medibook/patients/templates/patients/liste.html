@@ -3,15 +3,32 @@
 {% block title %}Patients - MediBook{% endblock %}
 
 {% block content %}
-<div class="card hero-panel">
+<section class="card hero-panel position-relative mb-4">
+    <div class="row align-items-end g-4">
+        <div class="col-lg-8">
+            <span class="eyebrow">Base patients</span>
+            <h1 class="section-title">Patients</h1>
+            <p class="section-subtitle mb-0">Une liste plus propre des profils suivis dans l'application, avec un acces direct a leur historique de rendez-vous.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <div class="metric-tile">
+                <div class="metric-kicker">Profils suivis</div>
+                <div class="metric-value">{{ total_patients }}</div>
+                <div class="metric-note">Dossiers patient disponibles dans la plateforme.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="card table-shell">
     <div class="card-body">
-        <span class="eyebrow">Base patients</span>
-        <h1 class="section-title">Patients</h1>
-        <p class="section-subtitle mb-4">Une liste plus propre des profils suivis dans l'application, avec un acces direct a leur historique de rendez-vous.</p>
-        <div class="list-group">
+        <div class="list-group list-shell">
             {% for patient in patients %}
             <a class="list-group-item list-group-item-action" href="{% url 'patient_detail' patient.id %}">
-                {{ patient.nom }} {{ patient.prenom }}
+                <div class="d-flex justify-content-between align-items-center gap-3">
+                    <span>{{ patient.nom }} {{ patient.prenom }}</span>
+                    <span class="timeline-date">{{ patient.email }}</span>
+                </div>
             </a>
             {% empty %}
             <div class="alert medibook-alert mb-0">Aucun patient enregistre.</div>

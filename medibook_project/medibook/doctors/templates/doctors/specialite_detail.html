@@ -3,13 +3,14 @@
 {% block title %}{{ specialite.name }} - MediBook{% endblock %}
 
 {% block content %}
-<div class="card shadow-sm">
+<div class="card hero-panel">
     <div class="card-body">
-        <h1 class="text-primary mb-3">Specialite: {{ specialite.name }}</h1>
-        <p class="text-muted">{{ specialite.description|default:"Aucune description disponible." }}</p>
-        <ul class="list-group list-group-flush">
+        <span class="eyebrow">Specialite medicale</span>
+        <h1 class="section-title">{{ specialite.name }}</h1>
+        <p class="section-subtitle mb-4">{{ specialite.description|default:"Aucune description disponible." }}</p>
+        <ul class="list-group list-shell">
             {% for medecin in medecins %}
-            <li class="list-group-item">
+            <li class="list-group-item list-group-item-action">
                 <a href="{% url 'medecin_detail' medecin.id %}">Dr. {{ medecin.nom }} {{ medecin.prenom }}</a>
             </li>
             {% empty %}

@@ -12,15 +12,17 @@ from .models import RendezVous
 
 
 def get_current_patient():
+    """Get or create the current patient for booking"""
     patient = ProfilPatient.objects.order_by("id").first()
     if patient:
         return patient
+    # Create a default patient if none exists
     return ProfilPatient.objects.create(
         nom="Patient",
         prenom="Demo",
         email="patient.demo@medibook.local",
         telephone="0600000000",
-        date_de_naissance=current_date(2000, 1, 1),
+        date_de_naissance=current_date(1990, 1, 1),
     )
 
 
@@ -70,10 +72,23 @@ def liste_rendezvous(request):
     rendez_vous = patient.rendez_vous.select_related("medecin", "specialite").order_by(
         "-date", "-heure"
     )
+    total_rdv = rendez_vous.count()
+    rdv_en_attente = rendez_vous.filter(statut="en_attente").count()
+    rdv_confirmes = rendez_vous.filter(statut="confirme").count()
+    prochain_rdv = rendez_vous.filter(statut__in=["en_attente", "confirme"]).order_by(
+        "date", "heure"
+    ).first()
     return render(
         request,
         "appointments/liste.html",
-        {"rendez_vous": rendez_vous, "patient": patient},
+        {
+            "rendez_vous": rendez_vous,
+            "patient": patient,
+            "total_rdv": total_rdv,
+            "rdv_en_attente": rdv_en_attente,
+            "rdv_confirmes": rdv_confirmes,
+            "prochain_rdv": prochain_rdv,
+        },
     )
 
 
