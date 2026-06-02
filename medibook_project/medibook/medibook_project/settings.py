@@ -9,7 +9,7 @@ def env(name, default=None):
 
 
 SECRET_KEY = env("SECRET_KEY", "django-insecure-medibook-dev-key")
-DEBUG = env("DEBUG", "True").lower() == "true"
+DEBUG = env("DEBUG", "True").lower() in {"true", "1", "yes", "on"}
 ALLOWED_HOSTS = [
     host.strip()
     for host in env("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
@@ -43,7 +43,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "medibook.urls"
+ROOT_URLCONF = "medibook_project.urls"
 
 TEMPLATES = [
     {
@@ -60,7 +60,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "medibook.wsgi.application"
+WSGI_APPLICATION = "medibook_project.wsgi.application"
 
 DB_ENGINE = env("DB_ENGINE", "sqlite").lower()
 if DB_ENGINE == "mysql":
@@ -86,10 +86,12 @@ elif DB_ENGINE == "postgres":
         }
     }
 else:
+    default_db_name = env("DB_NAME", "db.sqlite3")
+    db_path = Path(default_db_name)
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": BASE_DIR / default_db_name if not db_path.is_absolute() else db_path,
         }
     }
 
@@ -113,3 +115,5 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+AUTH_USER_MODEL = 'accounts.User'
